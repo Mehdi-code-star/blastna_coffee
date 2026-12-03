@@ -1,0 +1,851 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Blastna Coffee</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+/* === BLASTNA DESIGN TOKENS ===
+   Layout: bold full-bleed hero → clean content sections → dark footer
+   Identity: industrial minimal, high-contrast, B&W with warm coffee accent */
+:root {
+  --bg: #F5F2EE;
+  --bg2: #ECEAE5;
+  --fg: #111010;
+  --fg-muted: #6A6560;
+  --accent: #C47B2B;
+  --accent2: #8B4513;
+  --white: #FAFAF8;
+  --border: #D8D3CB;
+
+  --font-display: 'Bebas Neue', 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0D0B;
+    --bg2: #1A1815;
+    --fg: #F0EDE8;
+    --fg-muted: #8A8078;
+    --accent: #D4903A;
+    --accent2: #B06820;
+    --white: #1E1C18;
+    --border: #2E2C28;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0D0B;
+  --bg2: #1A1815;
+  --fg: #F0EDE8;
+  --fg-muted: #8A8078;
+  --accent: #D4903A;
+  --accent2: #B06820;
+  --white: #1E1C18;
+  --border: #2E2C28;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem max(20px, env(safe-area-inset-right, 0px)) 1rem max(20px, env(safe-area-inset-left, 0px));
+  transition: background 0.3s, border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  background: var(--fg) !important;
+  color: var(--bg) !important;
+  padding: 0.5rem 1.3rem !important;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+@media (max-width: 640px) { .nav-links { display: none; } }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  background: var(--fg);
+  color: var(--white);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grain texture */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 max(24px, env(safe-area-inset-left, 0px)) 3rem;
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.hero-title .accent-line {
+  color: var(--accent);
+  display: block;
+}
+
+.hero-sub {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-desc {
+  font-size: 0.88rem;
+  color: rgba(250,250,248,0.5);
+  max-width: 320px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-light { background: var(--white); color: var(--fg); }
+.btn-light:hover { background: var(--accent); color: #fff; }
+.btn-outline-light { background: transparent; color: rgba(250,250,248,0.75); border: 1px solid rgba(250,250,248,0.25); }
+.btn-outline-light:hover { border-color: rgba(250,250,248,0.6); color: var(--white); }
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  border-top: 1px solid rgba(250,250,248,0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250,250,248,0.4);
+}
+
+.badge strong {
+  display: block;
+  color: rgba(250,250,248,0.85);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 0.1rem;
+}
+
+.scroll-hint {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(250,250,248,0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scroll-hint::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: rgba(250,250,248,0.2);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) { .scroll-hint::before { animation: none; } }
+
+/* SECTION */
+section { padding-block: 5.5rem; }
+.container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+/* MENU */
+.menu { background: var(--bg); }
+
+.menu-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+.tab-btn:hover:not(.active) { color: var(--fg); }
+
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+/* Coffee section */
+.coffee-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 640px) { .coffee-cols { grid-template-columns: 1fr; gap: 2rem; } }
+
+.menu-col-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+.menu-row:last-child { border: none; }
+
+.menu-row-name {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--fg);
+}
+.menu-row-desc {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  margin-top: 0.1rem;
+}
+.menu-row-price {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  color: var(--fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg2);
+  border-left: 2px solid var(--accent);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+/* Food section */
+.food-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+@media (max-width: 640px) { .food-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* V60 feature */
+.v60-banner {
+  background: var(--fg);
+  color: var(--white);
+  padding: 2.5rem;
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+@media (max-width: 600px) {
+  .v60-banner { grid-template-columns: 1fr; text-align: center; }
+}
+.v60-label {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  line-height: 1;
+}
+.v60-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.v60-info p {
+  font-size: 0.82rem;
+  color: rgba(250,250,248,0.5);
+  line-height: 1.6;
+}
+.v60-prices {
+  text-align: right;
+}
+.v60-price-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 1rem;
+}
+.v60-price-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250,250,248,0.45);
+}
+.v60-price-val {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .v60-prices { text-align: center; }
+  .v60-price-row { justify-content: center; }
+}
+
+/* HOURS & LOCATION */
+.info-section { background: var(--bg2); }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media (max-width: 640px) { .info-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+.hours-table { margin-top: 1.5rem; }
+.hour-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.hour-row:last-child { border: none; }
+.hour-day { color: var(--fg-muted); letter-spacing: 0.04em; }
+.hour-time { color: var(--fg); font-weight: 500; }
+
+.location-block { margin-top: 1.5rem; }
+.location-block p {
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: 0.1rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.map-link:hover { color: var(--accent); border-color: var(--accent); }
+
+.map-preview {
+  margin-top: 1.5rem;
+  aspect-ratio: 16/9;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.map-preview canvas { position: absolute; inset: 0; }
+.map-pin-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.map-pin {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 12px rgba(196,123,43,0.4);
+}
+.map-pin-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* FOOTER */
+footer {
+  background: var(--fg);
+  color: rgba(250,250,248,0.35);
+  padding-block: 2rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: rgba(250,250,248,0.6);
+  letter-spacing: 0.1em;
+}
+.footer-logo span { color: var(--accent); }
+</style>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">BLAST<span>NA</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#v60">V60</a></li>
+    <li><a href="#info">Horaires</a></li>
+    <li><a href="#info" class="nav-cta">Nous trouver</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">Specialty Coffee House · Marrakech</p>
+    <h1 class="hero-title">
+      BLAST
+      <span class="accent-line">NA.</span>
+    </h1>
+    <div class="hero-sub">
+      <p class="hero-desc">Premium quality coffee & pastries. 100% Arabica, V60, Matcha — le meilleur de la specialty coffee, à Marrakech.</p>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+        <a href="#menu" class="btn btn-light">Voir le menu</a>
+        <a href="#info" class="btn btn-outline-light">Nous trouver</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-badges">
+      <div class="badge"><strong>7:30</strong>Ouverture</div>
+      <div class="badge"><strong>22:00</strong>Fermeture</div>
+      <div class="badge"><strong>100%</strong>Arabica</div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <p class="eyebrow">Notre carte</p>
+        <h2 class="section-title">MENU</h2>
+      </div>
+      <div class="menu-tabs">
+        <button class="tab-btn active" data-tab="tab-coffee">Coffee</button>
+        <button class="tab-btn" data-tab="tab-matcha">Matcha</button>
+        <button class="tab-btn" data-tab="tab-iced">Iced</button>
+        <button class="tab-btn" data-tab="tab-food">Food</button>
+      </div>
+    </div>
+
+    <!-- COFFEE TAB -->
+    <div class="menu-panel active" id="tab-coffee">
+      <div class="coffee-cols">
+        <div>
+          <div class="menu-col-title">COFFEE</div>
+          <div class="menu-row"><div class="menu-row-name">Espresso</div><div class="menu-row-price">12 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Double Espresso</div><div class="menu-row-price">16 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Americano</div><div class="menu-row-price">14 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Latte</div><div class="menu-row-price">20 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cappuccino</div><div class="menu-row-price">15 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Macchiato</div><div class="menu-row-price">13 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cortado</div><div class="menu-row-price">14 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Flat White</div><div class="menu-row-price">16 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Mocha / Hot Chocolate</div><div class="menu-row-price">20 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Spanish Latte</div><div class="menu-row-price">24 DH</div></div>
+        </div>
+        <div>
+          <div class="menu-col-title">EXTRAS</div>
+          <div class="menu-row">
+            <div>
+              <div class="menu-row-name">Syrops disponibles</div>
+              <div class="menu-row-desc">Cookies · Coconut · Strawberry · Vanilla · Caramel · Hazelnut</div>
+            </div>
+            <div class="menu-row-price">+5 DH</div>
+          </div>
+          <div class="menu-row"><div class="menu-row-name">Eau</div><div class="menu-row-price">+2 DH</div></div>
+        </div>
+      </div>
+      <div id="v60" class="v60-banner">
+        <div class="v60-label">V60</div>
+        <div class="v60-info">
+          <h3>POUR OVER FILTER</h3>
+          <p>Colombie 100% Arabica<br>Éthiopie 100% Arabica<br><em style="color:rgba(250,250,248,0.3);">Choisissez votre origine</em></p>
+        </div>
+        <div class="v60-prices">
+          <div class="v60-price-row"><span class="v60-price-label">Single</span><span class="v60-price-val">25 DH</span></div>
+          <div class="v60-price-row"><span class="v60-price-label">Double</span><span class="v60-price-val">30 DH</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCHA TAB -->
+    <div class="menu-panel" id="tab-matcha">
+      <div style="max-width:480px;">
+        <div class="menu-col-title">MATCHA</div>
+        <div class="menu-row"><div class="menu-row-name">Matcha</div><div class="menu-row-price">35 DH</div></div>
+        <div class="menu-row"><div class="menu-row-name">Matcha Latte</div><div class="menu-row-price">38 DH</div></div>
+        <div class="menu-row"><div class="menu-row-name">Iced Matcha Vanilla</div><div class="menu-row-price">43 DH</div></div>
+        <div class="menu-row"><div class="menu-row-name">Iced Matcha Caramel</div><div class="menu-row-price">43 DH</div></div>
+        <div class="menu-row"><div class="menu-row-name">Matcha Strawberry</div><div class="menu-row-price">43 DH</div></div>
+      </div>
+    </div>
+
+    <!-- ICED TAB -->
+    <div class="menu-panel" id="tab-iced">
+      <div class="coffee-cols">
+        <div>
+          <div class="menu-col-title">ICED COFFEE</div>
+          <div class="menu-row"><div class="menu-row-name">Iced Americano</div><div class="menu-row-price">24 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Coffee Latte</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Cappuccino</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Mocha</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Mojito</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Spanish Latte</div><div class="menu-row-price">30 DH</div></div>
+        </div>
+        <div>
+          <div class="menu-col-title">ICED LATTES</div>
+          <div class="menu-row"><div class="menu-row-name">Iced Vanilla Latte</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Caramel Latte</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Hazelnut Latte</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Coconut Latte</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Iced Cookies Latte</div><div class="menu-row-price">28 DH</div></div>
+          <div class="menu-row"><div><div class="menu-row-name">Blastna Special Drink</div><div class="menu-row-desc">La signature de la maison</div></div><div class="menu-row-price">33 DH</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOD TAB -->
+    <div class="menu-panel" id="tab-food">
+      <div class="food-grid">
+        <div>
+          <div class="menu-col-title">CRÊPES</div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Nutella</div><div class="menu-row-price">16 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Nutella Banane</div><div class="menu-row-price">19 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Honey</div><div class="menu-row-price">19 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Oreo</div><div class="menu-row-price">22 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Lotus</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Kinder Bueno</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe Brownie</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Crêpe aux Fruits Secs</div><div class="menu-row-price">26 DH</div></div>
+        </div>
+        <div>
+          <div class="menu-col-title">COOKIES</div>
+          <div class="menu-row"><div class="menu-row-name">Cookies Américain</div><div class="menu-row-price">15 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cookies Lotus</div><div class="menu-row-price">20 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cookies Brownies</div><div class="menu-row-price">25 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cookies Pistache</div><div class="menu-row-price">22 DH</div></div>
+          <div class="menu-row"><div class="menu-row-name">Cookies Red Velvet</div><div class="menu-row-price">22 DH</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section class="info-section" id="info">
+  <div class="container">
+    <div class="info-grid">
+      <div>
+        <p class="eyebrow">Horaires</p>
+        <h2 class="section-title">OUVERT</h2>
+        <div class="hours-table">
+          <div class="hour-row"><span class="hour-day">Lundi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Mardi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Mercredi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Jeudi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Vendredi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Samedi</span><span class="hour-time">07:30 – 22:00</span></div>
+          <div class="hour-row"><span class="hour-day">Dimanche</span><span class="hour-time">09:00 – 22:00</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Localisation</p>
+        <h2 class="section-title">NOUS TROUVER</h2>
+        <div class="location-block">
+          <p>Marrakech, Maroc<br>
+          Coordonnées : 31.648722, -8.035933</p>
+          <a href="https://maps.google.com/?q=31.648722,-8.035933" target="_blank" rel="noopener" class="map-link">
+            Ouvrir dans Google Maps ↗
+          </a>
+          <div class="map-preview">
+            <canvas id="map-canvas"></canvas>
+            <div class="map-pin-label">
+              <div class="map-pin"></div>
+              <div class="map-pin-text">Blastna</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BLAST<span>NA</span></div>
+  <div>Specialty Coffee House · Marrakech</div>
+  <div>© 2024 Blastna. Premium Quality Coffee & Pastries.</div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// Menu tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Map canvas — abstract city grid
+(function() {
+  const canvas = document.getElementById('map-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    draw();
+  }
+
+  function draw() {
+    const w = canvas.width, h = canvas.height;
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.dataset.theme === 'dark' ||
+      (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    const bgColor = isDark ? '#1A1815' : '#EAE6DF';
+    const roadColor = isDark ? '#2A2820' : '#F5F2EE';
+    const blockColor = isDark ? '#252219' : '#E0DBD2';
+    const lineColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.07)';
+
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, w, h);
+
+    // Grid of streets
+    const gridW = 60, gridH = 48;
+    ctx.fillStyle = roadColor;
+    for (let x = 0; x < w; x += gridW) {
+      ctx.fillRect(x, 0, 8, h);
+    }
+    for (let y = 0; y < h; y += gridH) {
+      ctx.fillRect(0, y, w, 8);
+    }
+
+    // Blocks
+    ctx.fillStyle = blockColor;
+    for (let x = 0; x < w; x += gridW) {
+      for (let y = 0; y < h; y += gridH) {
+        const bx = x + 10, by = y + 10;
+        const bw = gridW - 18, bh = gridH - 16;
+        if (bw > 0 && bh > 0) {
+          ctx.fillRect(bx, by, bw, bh);
+        }
+      }
+    }
+
+    // Pin glow
+    const cx = w / 2, cy = h / 2;
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 50);
+    glow.addColorStop(0, 'rgba(196,123,43,0.25)');
+    glow.addColorStop(1, 'rgba(196,123,43,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx - 60, cy - 60, 120, 120);
+  }
+
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+})();
+</script>
+
+</body></html>
